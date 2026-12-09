@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Recuperar | Terapia da Mão e Reabilitação do Membro Superior em Brasília</title>
+<meta name="description" content="Terapia da mão, reabilitação do membro superior e órteses sob medida com terapeutas ocupacionais e fisioterapeutas especialistas. Unidades Asa Sul, Asa Norte e Taguatinga.">
+<meta name="theme-color" content="#0F2A21">
+<link rel="icon" href="img/mao.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="topo" id="topo">
+  <a href="#inicio" class="topo__logo" aria-label="Clínica Recuperar, início">
+    <img src="img/logo-light.png" alt="Recuperar" class="logo-claro" width="571" height="384">
+    <img src="img/logo.png" alt="" class="logo-escuro" width="571" height="384" aria-hidden="true">
+  </a>
+  <nav class="topo__nav" id="menu" aria-label="Principal">
+    <a href="#gestos">Gestos</a>
+    <a href="#mapa">O que tratamos</a>
+    <a href="#orteses">Órteses</a>
+    <a href="#clinica">A clínica</a>
+    <a href="#unidades">Unidades</a>
+    <a href="#convenios">Convênios</a>
+  </nav>
+  <button class="btn btn--ouro topo__cta" data-abrir-form>Agendar avaliação</button>
+  <button class="topo__burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ HERO: A MÃO QUE SE RECOMPÕE ============ -->
+<section class="hero" id="inicio">
+  <div class="hero__texto">
+    <p class="hero__local">Terapia da mão em Brasília, desde 2018</p>
+    <h1 class="hero__titulo">
+      <span class="linha"><span>Para a sua mão</span></span>
+      <span class="linha"><span>voltar a fazer</span></span>
+      <span class="linha"><span>o que sempre fez.</span></span>
+    </h1>
+    <p class="hero__sub">Reabilitação do membro superior, do ombro à ponta dos dedos, com terapeutas ocupacionais e fisioterapeutas especialistas. Órteses feitas sob medida na própria clínica.</p>
+    <div class="hero__acoes">
+      <button class="btn btn--ouro" data-abrir-form>Agendar pelo WhatsApp</button>
+      <a class="btn btn--linha" href="#convenios">Consultar meu convênio</a>
+    </div>
+  </div>
+  <div class="hero__mao">
+    <canvas id="particulas" aria-label="Ilustração animada: partículas douradas se juntam e formam a mão do logotipo da Recuperar" role="img"></canvas>
+    <p class="hero__dica">Passe o dedo ou o cursor sobre a mão. Ela se desfaz e se recompõe.</p>
+  </div>
+  <ul class="hero__fatos" aria-label="Em resumo">
+    <li><strong>3</strong><span>unidades no DF</span></li>
+    <li><strong>35</strong><span>convênios aceitos</span></li>
+    <li><strong>10</strong><span>especialistas em membro superior</span></li>
+  </ul>
+</section>
+
+<!-- ============ GESTOS (scroll horizontal) ============ -->
+<section class="gestos" id="gestos">
+  <div class="gestos__pin">
+    <div class="gestos__trilho" id="trilho">
+      <article class="gestos__intro">
+        <h2>A gente mede a recuperação em gestos, não em graus.</h2>
+        <p>Amplitude e força importam. Mas o que você quer de volta é abotoar a camisa sozinho, segurar o café sem medo, tocar, brindar, abraçar. É para isso que a terapia da mão existe.</p>
+        <span class="gestos__seta" aria-hidden="true">Role para ver</span>
+      </article>
+      <figure class="gesto">
+        <img src="img/gesto-abotoar.jpg" alt="Mãos abotoando uma camisa listrada" loading="lazy">
+        <figcaption><span class="gesto__nome">Abotoar a camisa</span><span class="gesto__info">Pinça fina e coordenação entre polegar e dedos.</span></figcaption>
+      </figure>
+      <figure class="gesto gesto--alto">
+        <img src="img/gesto-xicara.jpg" alt="Mãos segurando uma caneca de café" loading="lazy">
+        <figcaption><span class="gesto__nome">Segurar o café</span><span class="gesto__info">Preensão e estabilidade do punho.</span></figcaption>
+      </figure>
+      <figure class="gesto">
+        <img src="img/gesto-violao.jpg" alt="Mãos tocando violão" loading="lazy">
+        <figcaption><span class="gesto__nome">Tocar o violão</span><span class="gesto__info">Independência dos dedos e amplitude do punho.</span></figcaption>
+      </figure>
+      <figure class="gesto gesto--alto">
+        <img src="img/gesto-segurar.jpg" alt="Mãos de um adulto segurando as mãos de uma criança" loading="lazy">
+        <figcaption><span class="gesto__nome">Segurar quem você ama</span><span class="gesto__info">Força de preensão e confiança no movimento.</span></figcaption>
+      </figure>
+      <figure class="gesto">
+        <img src="img/gesto-brindar.jpg" alt="Duas canecas sendo erguidas num brinde" loading="lazy">
+        <figcaption><span class="gesto__nome">Brindar</span><span class="gesto__info">Rotação do antebraço e controle do cotovelo.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MAPA DO MEMBRO SUPERIOR ============ -->
+<section class="mapa" id="mapa">
+  <div class="mapa__cab">
+    <h2>Do ombro à ponta dos dedos.</h2>
+    <p>Toque numa articulação para ver alguns dos quadros que tratamos com frequência.</p>
+  </div>
+  <div class="mapa__corpo">
+    <div class="mapa__desenho">
+      <svg viewBox="0 0 620 420" id="braco" aria-hidden="true">
+        <g class="osso" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 52 Q 40 38 70 48" />
+          <path d="M70 48 L 170 140" />
+          <path d="M170 140 L 286 206" />
+          <path d="M176 154 L 284 222" />
+          <path d="M286 206 Q 306 210 318 222 Q 312 240 284 222" />
+          <path d="M310 204 L 350 160 L 378 130 L 398 110" />
+          <path d="M318 214 L 410 190 L 460 180 L 498 174" />
+          <path d="M320 226 L 420 226 L 476 226 L 518 227" />
+          <path d="M318 238 L 412 258 L 462 268 L 498 275" />
+          <path d="M310 248 L 392 290 L 430 308 L 458 320" />
+        </g>
+        <g class="falange">
+          <circle cx="350" cy="160" r="4.5"/><circle cx="378" cy="130" r="4.5"/>
+          <circle cx="410" cy="190" r="4.5"/><circle cx="460" cy="180" r="4.5"/>
+          <circle cx="420" cy="226" r="4.5"/><circle cx="476" cy="226" r="4.5"/>
+          <circle cx="412" cy="258" r="4.5"/><circle cx="462" cy="268" r="4.5"/>
+          <circle cx="392" cy="290" r="4.5"/><circle cx="430" cy="308" r="4.5"/>
+        </g>
+      </svg>
+      <button class="ponto" data-regiao="ombro" style="--x:11.3%;--y:11.4%" aria-label="Ombro"><span>Ombro</span></button>
+      <button class="ponto" data-regiao="cotovelo" style="--x:27.4%;--y:33.3%" aria-label="Cotovelo"><span>Cotovelo</span></button>
+      <button class="ponto" data-regiao="punho" style="--x:48.4%;--y:51.2%" aria-label="Punho"><span>Punho</span></button>
+      <button class="ponto" data-regiao="mao" style="--x:59.7%;--y:54.8%" aria-label="Mão"><span>Mão</span></button>
+      <button class="ponto" data-regiao="dedos" style="--x:76.8%;--y:53.8%" aria-label="Dedos"><span>Dedos</span></button>
+    </div>
+    <div class="mapa__chips" role="group" aria-label="Escolher região">
+      <button class="chip-regiao" data-regiao="ombro">Ombro</button>
+      <button class="chip-regiao" data-regiao="cotovelo">Cotovelo</button>
+      <button class="chip-regiao" data-regiao="punho">Punho</button>
+      <button class="chip-regiao" data-regiao="mao">Mão</button>
+      <button class="chip-regiao" data-regiao="dedos">Dedos</button>
+    </div>
+    <div class="mapa__painel" aria-live="polite">
+      <h3 id="regiao-titulo">Punho</h3>
+      <p id="regiao-texto"></p>
+      <ul id="regiao-lista" class="lista-quadros"></ul>
+      <button class="btn btn--verde" id="regiao-cta" data-abrir-form>Quero avaliar meu punho</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÓRTESES ============ -->
+<section class="orteses" id="orteses">
+  <div class="orteses__fotos">
+    <img src="img/ortese-punho.jpg" alt="Órtese de punho em material termoplástico azul feita na Recuperar" class="orteses__f1" loading="lazy">
+    <img src="img/ortese-dedo.jpg" alt="Órtese de dedo moldada sob medida" class="orteses__f2" loading="lazy">
+  </div>
+  <div class="orteses__texto">
+    <h2>Órtese feita para o seu braço, não para um tamanho P, M ou G.</h2>
+    <p>Depois da avaliação, o terapeuta escolhe o modelo e o material e molda a órtese diretamente no seu membro. Ela pode ser ajustada conforme o tratamento avança.</p>
+
+    <div class="comparador" role="group" aria-label="Comparar tala gessada e órtese sob medida">
+      <div class="comparador__chave" role="tablist">
+        <button role="tab" aria-selected="false" data-lado="gesso">Tala gessada</button>
+        <button role="tab" aria-selected="true" data-lado="ortese">Órtese sob medida</button>
+        <span class="comparador__cursor" aria-hidden="true"></span>
+      </div>
+      <dl class="comparador__linhas">
+        <div><dt>Conforto</dt><dd data-gesso="Rígida e mais pesada, do mesmo jeito do primeiro ao último dia." data-ortese="Leve, moldada à sua anatomia e ajustável conforme o inchaço diminui.">Leve, moldada à sua anatomia e ajustável conforme o inchaço diminui.</dd></div>
+        <div><dt>Higiene</dt><dd data-gesso="Não sai até a retirada. A pele fica sem ventilação." data-ortese="Pode ser retirada para higiene quando o terapeuta orientar.">Pode ser retirada para higiene quando o terapeuta orientar.</dd></div>
+        <div><dt>Tratamento</dt><dd data-gesso="Imobiliza, mas não acompanha a evolução da reabilitação." data-ortese="Pode ser remoldada e combinada com exercícios desde cedo.">Pode ser remoldada e combinada com exercícios desde cedo.</dd></div>
+      </dl>
+    </div>
+
+    <details class="indicacoes">
+      <summary>Quando a órtese é indicada</summary>
+      <ul>
+        <li>Suporte e imobilização no pós-operatório imediato</li>
+        <li>Auxiliar ou substituir a função de músculos paralisados</li>
+        <li>Favorecer a cicatrização de tecidos recém-reparados</li>
+        <li>Preservar, ganhar ou restabelecer a mobilidade articular</li>
+        <li>Aliviar processos inflamatórios ou dolorosos</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ JORNADA ============ -->
+<section class="jornada" id="jornada">
+  <h2>Como funciona o tratamento</h2>
+  <ol class="jornada__lista" id="jornada-lista">
+    <li><span class="jornada__n">1</span><div><h3>Avaliação funcional</h3><p>Medimos amplitude, força e sensibilidade, e entendemos quais gestos do seu dia estão difíceis.</p></div></li>
+    <li><span class="jornada__n">2</span><div><h3>Plano terapêutico</h3><p>Objetivos claros, frequência das sessões e o que esperar em cada fase. Se houver cirurgia, seguimos o protocolo combinado com seu médico.</p></div></li>
+    <li><span class="jornada__n">3</span><div><h3>Órtese, quando indicada</h3><p>Confeccionada na hora, sob medida, para proteger o que está cicatrizando ou ganhar movimento.</p></div></li>
+    <li><span class="jornada__n">4</span><div><h3>Sessões e exercícios em casa</h3><p>Técnicas e protocolos específicos para mão, punho, cotovelo e ombro, com intervenção precoce.</p></div></li>
+    <li><span class="jornada__n">5</span><div><h3>Alta funcional</h3><p>Você recebe alta quando consegue fazer de novo o que fazia antes, não só quando a dor passa.</p></div></li>
+  </ol>
+</section>
+
+<!-- ============ A CLÍNICA ============ -->
+<section class="clinica" id="clinica">
+  <figure class="clinica__foto-grande">
+    <img src="img/clinica-atendimento.jpg" alt="Terapeuta da Recuperar ajustando uma órtese de punho em uma paciente" loading="lazy">
+  </figure>
+  <div class="clinica__texto">
+    <h2>Uma clínica inteira dedicada ao membro superior.</h2>
+    <p>A Recuperar foi fundada em dezembro de 2018 pela terapeuta ocupacional Fernanda Alcântara com um foco só: mão, punho, cotovelo e ombro. Nas paredes, mãos desenhadas em traço contínuo. Nas salas, equipamentos novos e uma equipe que só trata isso.</p>
+    <blockquote class="clinica__missao">
+      <p>Nossa missão é transformar vidas e devolver todas as habilidades funcionais aos nossos pacientes.</p>
+    </blockquote>
+    <p class="clinica__valores">Ética, parceria, qualidade, integridade, profissionalismo e compromisso com o paciente. Para nós, valores são inegociáveis.</p>
+  </div>
+  <figure class="clinica__foto-alta">
+    <img src="img/clinica-espaco.jpg" alt="Sala de terapia da Recuperar com mesas, materiais de reabilitação e mural de mãos desenhadas" loading="lazy">
+  </figure>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section class="equipe" id="equipe">
+  <div class="equipe__cab">
+    <h2>Quem vai cuidar de você</h2>
+    <p>Terapeutas ocupacionais e fisioterapeutas com pós-graduação em terapia da mão e do membro superior.</p>
+    <div class="filtro" role="group" aria-label="Filtrar equipe por unidade">
+      <button class="ativo" data-unidade="todas">Todas</button>
+      <button data-unidade="sul">Asa Sul</button>
+      <button data-unidade="norte">Asa Norte</button>
+      <button data-unidade="tag">Taguatinga</button>
+    </div>
+  </div>
+  <ul class="equipe__lista" id="equipe-lista"></ul>
+</section>
+
+<!-- ============ UNIDADES ============ -->
+<section class="unidades" id="unidades">
+  <div class="unidades__mapa">
+    <svg viewBox="0 0 600 460" aria-hidden="true" class="df">
+      <!-- lago -->
+      <path class="df__lago" d="M372 70 C 420 90 440 140 430 190 C 424 220 446 232 470 236 C 500 240 520 262 506 300 C 494 330 460 350 430 384 C 418 398 396 396 392 380 C 386 352 410 330 420 300 C 430 268 404 258 392 236 C 378 210 396 170 388 140 C 382 116 358 104 352 86 C 348 72 358 64 372 70 Z" />
+      <!-- eixo rodoviário (asas) -->
+      <path class="df__eixo" d="M392 96 C 340 150 322 200 330 236 C 338 276 354 320 396 366" />
+      <!-- eixo monumental -->
+      <path class="df__eixo df__eixo--m" d="M262 232 L 420 238" />
+      <!-- estrada para Taguatinga -->
+      <path class="df__estrada" d="M262 232 C 220 236 180 250 140 262" />
+      <text x="140" y="296" text-anchor="middle" class="df__rotulo">Taguatinga</text>
+      <text x="336" y="166" text-anchor="end" class="df__rotulo">Asa Norte</text>
+      <text x="350" y="350" text-anchor="end" class="df__rotulo">Asa Sul</text>
+      <text x="446" y="140" class="df__rotulo df__rotulo--lago">Lago Paranoá</text>
+    </svg>
+    <button class="pino" data-u="norte" style="--x:59.5%;--y:32%" aria-label="Unidade Asa Norte"></button>
+    <button class="pino ativo" data-u="sul" style="--x:61.5%;--y:72%" aria-label="Unidade Asa Sul"></button>
+    <button class="pino" data-u="tag" style="--x:23.5%;--y:57%" aria-label="Unidade Taguatinga"></button>
+  </div>
+  <div class="unidades__info">
+    <h2>Três endereços, o mesmo cuidado.</h2>
+    <div class="unidades__abas" role="tablist">
+      <button role="tab" data-u="sul" aria-selected="true">Asa Sul</button>
+      <button role="tab" data-u="norte" aria-selected="false">Asa Norte</button>
+      <button role="tab" data-u="tag" aria-selected="false">Taguatinga</button>
+    </div>
+    <div class="unidade" id="unidade-card" aria-live="polite">
+      <h3 id="u-nome">Asa Sul</h3>
+      <p id="u-end"></p>
+      <p id="u-hora"></p>
+      <div class="unidade__acoes">
+        <a id="u-tel" class="btn btn--linha-escura" href="#">Ligar</a>
+        <a id="u-mapa" class="btn btn--linha-escura" href="#" target="_blank" rel="noopener">Ver no mapa</a>
+        <button class="btn btn--verde" id="u-zap" data-abrir-form>Agendar nesta unidade</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONVÊNIOS ============ -->
+<section class="convenios" id="convenios">
+  <h2>Seu convênio é atendido?</h2>
+  <p class="convenios__sub">Digite o nome do seu plano para saber na hora.</p>
+  <div class="busca">
+    <input type="search" id="busca-convenio" placeholder="Ex.: Saúde Caixa, Omint, Postal Saúde" autocomplete="off" aria-describedby="busca-resultado">
+    <p id="busca-resultado" class="busca__resultado" aria-live="polite"></p>
+  </div>
+  <div class="faixa" aria-hidden="true"><div class="faixa__trilho" id="faixa"></div></div>
+  <details class="convenios__todos">
+    <summary>Ver a lista completa</summary>
+    <ul id="lista-convenios"></ul>
+    <p class="convenios__nota">A lista pode mudar. Confirme a cobertura do seu plano pelo WhatsApp antes da primeira sessão.</p>
+  </details>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final">
+  <img src="img/mao.png" alt="" class="final__mao" aria-hidden="true" width="571" height="153">
+  <h2>Qual gesto você quer de volta?</h2>
+  <p>Conte em poucos passos o que está acontecendo. A equipe da unidade escolhida responde pelo WhatsApp.</p>
+  <button class="btn btn--ouro btn--grande" data-abrir-form>Começar agora</button>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <img src="img/logo-light.png" alt="Clínica Recuperar" class="rodape__logo" loading="lazy" width="571" height="384">
+  <div class="rodape__col">
+    <h3>Unidades</h3>
+    <p>Asa Sul: SGAS 616, Bloco B, Ed. Linea Vitta, Loja 3<br><a href="tel:+556135226608">(61) 3522-6608</a></p>
+    <p>Asa Norte: SGAN 608, Bloco B, Sala 19, Ed. Life<br><a href="tel:+556141049933">(61) 4104-9933</a></p>
+    <p>Taguatinga: AE Setor C Norte, Prime Excelência Médica, Sala 814, Torre B<br><a href="tel:+556141040082">(61) 4104-0082</a></p>
+  </div>
+  <div class="rodape__col">
+    <h3>Horário</h3>
+    <p>Segunda a sexta, das 7h às 18h.<br>Horário noturno na unidade Asa Norte.</p>
+    <p><a href="https://www.instagram.com/recuperarbsb/" target="_blank" rel="noopener">Instagram @recuperarbsb</a></p>
+  </div>
+  <p class="rodape__base">© 2026 Clínica Recuperar. Reabilitação do Membro Superior e Terapia da Mão.</p>
+</footer>
+
+<!-- ============ BOTÃO FLUTUANTE WHATSAPP ============ -->
+<button class="zap" data-abrir-form aria-label="Conversar pelo WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.3.6 4.53 1.74 6.5L3 29l6.68-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-1.98 0-3.92-.53-5.61-1.54l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.63 10.64-10.63 5.86 0 10.62 4.77 10.62 10.63 0 5.87-4.76 10.62-10.62 10.62Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.51-.16-.72.16-.21.32-.83 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65 0 1.57 1.14 3.08 1.3 3.3.16.2 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>
+  <span class="zap__txt">Fale conosco</span>
+</button>
+
+<!-- ============ MODAL / FORMULÁRIO ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+  <div class="modal__fundo" data-fechar></div>
+  <div class="modal__caixa">
+    <button class="modal__fechar" data-fechar aria-label="Fechar">×</button>
+
+    <form id="form" novalidate>
+      <div class="form__topo">
+        <p class="form__passo-txt" id="passo-txt">Passo 1 de 4</p>
+        <div class="form__barra"><span id="barra"></span></div>
+      </div>
+
+      <!-- passo 1 -->
+      <fieldset class="passo ativo" data-passo="1">
+        <legend id="modal-titulo">Onde está o incômodo?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="regiao" value="Dedos"><span>Dedos</span></label>
+          <label><input type="radio" name="regiao" value="Mão"><span>Mão</span></label>
+          <label><input type="radio" name="regiao" value="Punho"><span>Punho</span></label>
+          <label><input type="radio" name="regiao" value="Cotovelo"><span>Cotovelo</span></label>
+          <label><input type="radio" name="regiao" value="Ombro"><span>Ombro</span></label>
+          <label><input type="radio" name="regiao" value="Ainda não sei"><span>Ainda não sei</span></label>
+        </div>
+        <p class="erro" data-erro="regiao">Escolha uma região para continuar.</p>
+      </fieldset>
+
+      <!-- passo 2 -->
+      <fieldset class="passo" data-passo="2">
+        <legend>O que trouxe você até aqui?</legend>
+        <div class="opcoes opcoes--lista">
+          <label><input type="radio" name="motivo" value="Pós-operatório"><span>Pós-operatório</span></label>
+          <label><input type="radio" name="motivo" value="Fratura ou lesão recente"><span>Fratura ou lesão recente</span></label>
+          <label><input type="radio" name="motivo" value="Dor, formigamento ou perda de força"><span>Dor, formigamento ou perda de força</span></label>
+          <label><input type="radio" name="motivo" value="Preciso de uma órtese"><span>Preciso de uma órtese</span></label>
+          <label><input type="radio" name="motivo" value="Encaminhamento médico"><span>Tenho encaminhamento médico</span></label>
+        </div>
+        <p class="erro" data-erro="motivo">Escolha a opção mais próxima do seu caso.</p>
+      </fieldset>
+
+      <!-- passo 3 -->
+      <fieldset class="passo" data-passo="3">
+        <legend>Onde e quando prefere ser atendido?</legend>
+        <p class="rotulo">Unidade</p>
+        <div class="opcoes opcoes--3">
+          <label><input type="radio" name="unidade" value="sul"><span>Asa Sul</span></label>
+          <label><input type="radio" name="unidade" value="norte"><span>Asa Norte</span></label>
+          <label><input type="radio" name="unidade" value="tag"><span>Taguatinga</span></label>
+        </div>
+        <p class="erro" data-erro="unidade">Escolha uma unidade.</p>
+        <p class="rotulo">Período</p>
+        <div class="opcoes opcoes--3">
+          <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
+          <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+          <label><input type="radio" name="periodo" value="Noite"><span>Noite</span></label>
+        </div>
+        <p class="aviso" id="aviso-noite" hidden>Atendimento noturno só na Asa Norte. Se preferir, trocamos a unidade para você.</p>
+        <p class="erro" data-erro="periodo">Escolha um período.</p>
+        <label class="campo">
+          <span class="rotulo">Convênio</span>
+          <input type="text" name="convenio" list="dl-convenios" placeholder="Nome do plano ou Particular">
+          <datalist id="dl-convenios"></datalist>
+        </label>
+        <p class="erro" data-erro="convenio">Informe seu convênio ou escreva Particular.</p>
+      </fieldset>
+
+      <!-- passo 4 -->
+      <fieldset class="passo" data-passo="4">
+        <legend>Para quem a equipe deve responder?</legend>
+        <label class="campo">
+          <span class="rotulo">Seu nome</span>
+          <input type="text" name="nome" autocomplete="name" placeholder="Nome e sobrenome">
+        </label>
+        <p class="erro" data-erro="nome">Escreva seu nome.</p>
+        <label class="campo">
+          <span class="rotulo">WhatsApp</span>
+          <input type="tel" name="telefone" autocomplete="tel" inputmode="numeric" placeholder="(61) 90000-0000">
+        </label>
+        <p class="erro" data-erro="telefone">Informe um número com DDD.</p>
+        <p class="form__nota">Ao enviar, abriremos o WhatsApp da unidade escolhida com sua mensagem pronta.</p>
+      </fieldset>
+
+      <div class="form__nav">
+        <button type="button" class="btn btn--texto" id="voltar" hidden>Voltar</button>
+        <button type="button" class="btn btn--verde" id="avancar">Continuar</button>
+        <button type="submit" class="btn btn--verde" id="enviar" hidden>Enviar pelo WhatsApp</button>
+      </div>
+    </form>
+
+    <div class="sucesso" id="sucesso" hidden>
+      <svg class="sucesso__check" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" />
+        <path d="M38 62 L 54 77 L 84 45" />
+      </svg>
+      <h2>Mensagem pronta!</h2>
+      <p id="sucesso-txt">Abrimos o WhatsApp da unidade escolhida. É só tocar em enviar por lá.</p>
+      <div class="sucesso__acoes">
+        <a class="btn btn--verde" id="zap-de-novo" href="#" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+        <button class="btn btn--linha-escura" id="refazer">Refazer o formulário</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js?v=6"></script>
+</body>
+</html>
