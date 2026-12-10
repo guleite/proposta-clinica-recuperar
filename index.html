@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 
@@ -350,16 +350,66 @@
   <div class="modal__caixa">
     <button class="modal__fechar" data-fechar aria-label="Fechar">×</button>
 
-    <form id="form" novalidate>
-      <div class="form__topo">
-        <p class="form__passo-txt" id="passo-txt">Passo 1 de 4</p>
-        <div class="form__barra"><span id="barra"></span></div>
+    <!-- painel da mão: cada passo acende um dedo; o último, a palma -->
+    <aside class="ficha">
+      <p class="ficha__kicker">Agendar avaliação</p>
+      <svg class="maozinha" viewBox="0 0 200 230" aria-hidden="true">
+        <g class="dedo" data-d="1"><line class="base" x1="64" y1="150" x2="30" y2="108"/><line class="luz" x1="64" y1="150" x2="30" y2="108"/></g>
+        <g class="dedo" data-d="2"><line class="base" x1="80" y1="120" x2="72" y2="40"/><line class="luz" x1="80" y1="120" x2="72" y2="40"/></g>
+        <g class="dedo" data-d="3"><line class="base" x1="101" y1="116" x2="101" y2="24"/><line class="luz" x1="101" y1="116" x2="101" y2="24"/></g>
+        <g class="dedo" data-d="4"><line class="base" x1="122" y1="120" x2="130" y2="42"/><line class="luz" x1="122" y1="120" x2="130" y2="42"/></g>
+        <g class="dedo" data-d="5"><line class="base" x1="141" y1="134" x2="158" y2="76"/><line class="luz" x1="141" y1="134" x2="158" y2="76"/></g>
+        <path class="palma" data-d="6" d="M56 128 C 54 176 68 208 101 212 C 136 208 148 176 146 128 C 128 108 74 108 56 128 Z"/>
+        <path class="check" d="M78 162 L 95 179 L 126 144"/>
+      </svg>
+      <p class="ficha__passo"><strong id="passo-num">1</strong> de 6 · <span id="passo-dedo">Polegar</span></p>
+      <p class="ficha__fim">Mão completa</p>
+      <div class="balao">
+          <p class="balao__topo">Sua mensagem, escrita a cada toque</p>
+          <p class="balao__txt"></p>
+          <p class="balao__hora">agora <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6.5 L4.5 10 L11 2.5"/><path d="M8 9.5 L9 10 L16 2.5"/></svg></p>
       </div>
+    </aside>
 
-      <!-- passo 1 -->
+    <form id="form" novalidate>
+      <div class="passos">
+
+      <!-- 1 · polegar: nome -->
       <fieldset class="passo ativo" data-passo="1">
-        <legend id="modal-titulo">Onde está o incômodo?</legend>
-        <div class="opcoes">
+        <legend id="modal-titulo"><span class="passo__olho">Vamos começar</span>Como podemos te chamar?</legend>
+        <label class="campo-grande">
+          <span class="sr">Seu nome</span>
+          <input type="text" name="nome" autocomplete="name" placeholder="Seu nome" maxlength="60">
+        </label>
+        <p class="erro" data-erro="nome">Escreva seu nome para continuar.</p>
+        <p class="saudacao" id="saudacao" aria-live="polite"></p>
+        <p class="dica-enter">Pressione <kbd>Enter</kbd> para seguir</p>
+      </fieldset>
+
+      <!-- 2 · indicador: região no desenho -->
+      <fieldset class="passo" data-passo="2">
+        <legend><span class="passo__olho">Toque no desenho</span>Onde está o incômodo<span class="vocativo"></span>?</legend>
+        <div class="corpo">
+          <svg viewBox="0 0 600 460" aria-hidden="true">
+            <defs>
+              <radialGradient id="brilho-f"><stop offset="0" stop-color="#C1A25A" stop-opacity=".9"/><stop offset=".6" stop-color="#C1A25A" stop-opacity=".3"/><stop offset="1" stop-color="#C1A25A" stop-opacity="0"/></radialGradient>
+              <linearGradient id="esmaecer-f" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff" stop-opacity="1"/></linearGradient>
+              <mask id="fade-f" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="460"><rect width="600" height="460" fill="url(#esmaecer-f)"/></mask>
+            </defs>
+            <path class="contorno" mask="url(#fade-f)" d="M 0 318 C 40 306, 110 298, 170 300 C 250 304, 320 312, 366 318 C 370 296, 371 270, 372 248 L 374 222 C 362 214, 340 204, 322 190 L 300 166 C 291 156, 297 144, 309 147 C 323 151, 339 163, 352 168 C 351 140, 349 104, 347 72 C 346 56, 367 54, 368 69 C 370 98, 372 124, 374 136 C 375 106, 378 66, 380 42 C 381 26, 402 26, 402 42 C 403 72, 404 106, 404 134 C 407 110, 412 80, 416 60 C 419 45, 439 48, 436 63 C 433 90, 430 116, 428 140 C 432 122, 439 104, 445 90 C 451 77, 469 83, 464 97 C 458 120, 452 146, 448 168 C 446 190, 440 206, 432 222 C 436 260, 443 330, 446 370 C 448 394, 438 408, 420 409 C 330 410, 200 410, 120 408 C 70 407, 30 404, 0 400"/>
+            <ellipse class="zona" data-z="Ombro" cx="70" cy="356" rx="80" ry="62"/>
+            <ellipse class="zona" data-z="Cotovelo" cx="414" cy="372" rx="62" ry="50"/>
+            <ellipse class="zona" data-z="Punho" cx="403" cy="216" rx="52" ry="24"/>
+            <ellipse class="zona" data-z="Mão" cx="398" cy="176" rx="62" ry="44"/>
+            <ellipse class="zona" data-z="Dedos" cx="404" cy="84" rx="80" ry="66"/>
+          </svg>
+          <button type="button" class="corpo__ponto" data-r="Ombro" style="--x:11.67%;--y:77.39%" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="corpo__ponto" data-r="Cotovelo" style="--x:70%;--y:80.87%" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="corpo__ponto" data-r="Punho" style="--x:67.17%;--y:48.7%" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="corpo__ponto" data-r="Mão" style="--x:66.33%;--y:38.26%" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="corpo__ponto" data-r="Dedos" style="--x:70.33%;--y:21.74%" tabindex="-1" aria-hidden="true"></button>
+        </div>
+        <div class="chips">
           <label><input type="radio" name="regiao" value="Dedos"><span>Dedos</span></label>
           <label><input type="radio" name="regiao" value="Mão"><span>Mão</span></label>
           <label><input type="radio" name="regiao" value="Punho"><span>Punho</span></label>
@@ -367,63 +417,99 @@
           <label><input type="radio" name="regiao" value="Ombro"><span>Ombro</span></label>
           <label><input type="radio" name="regiao" value="Ainda não sei"><span>Ainda não sei</span></label>
         </div>
-        <p class="erro" data-erro="regiao">Escolha uma região para continuar.</p>
+        <p class="erro" data-erro="regiao">Toque numa região para continuar.</p>
       </fieldset>
 
-      <!-- passo 2 -->
-      <fieldset class="passo" data-passo="2">
-        <legend>O que trouxe você até aqui?</legend>
-        <div class="opcoes opcoes--lista">
-          <label><input type="radio" name="motivo" value="Pós-operatório"><span>Pós-operatório</span></label>
-          <label><input type="radio" name="motivo" value="Fratura ou lesão recente"><span>Fratura ou lesão recente</span></label>
-          <label><input type="radio" name="motivo" value="Dor, formigamento ou perda de força"><span>Dor, formigamento ou perda de força</span></label>
-          <label><input type="radio" name="motivo" value="Preciso de uma órtese"><span>Preciso de uma órtese</span></label>
-          <label><input type="radio" name="motivo" value="Encaminhamento médico"><span>Tenho encaminhamento médico</span></label>
-        </div>
-        <p class="erro" data-erro="motivo">Escolha a opção mais próxima do seu caso.</p>
-      </fieldset>
-
-      <!-- passo 3 -->
+      <!-- 3 · médio: complete a frase -->
       <fieldset class="passo" data-passo="3">
-        <legend>Onde e quando prefere ser atendido?</legend>
-        <p class="rotulo">Unidade</p>
-        <div class="opcoes opcoes--3">
-          <label><input type="radio" name="unidade" value="sul"><span>Asa Sul</span></label>
-          <label><input type="radio" name="unidade" value="norte"><span>Asa Norte</span></label>
-          <label><input type="radio" name="unidade" value="tag"><span>Taguatinga</span></label>
+        <legend><span class="passo__olho">Complete a frase</span>Estou aqui porque…</legend>
+        <div class="frase">
+          <label><input type="radio" name="motivo" value="Pós-operatório"><span class="txt">fiz uma cirurgia</span><svg class="risco" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 90 11, 130 6 S 205 3, 237 7"/></svg></label>
+          <label><input type="radio" name="motivo" value="Fratura ou lesão recente"><span class="txt">tive uma fratura ou lesão</span><svg class="risco" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 90 11, 130 6 S 205 3, 237 7"/></svg></label>
+          <label><input type="radio" name="motivo" value="Dor, formigamento ou perda de força"><span class="txt">sinto dor, formigamento ou fraqueza</span><svg class="risco" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 90 11, 130 6 S 205 3, 237 7"/></svg></label>
+          <label><input type="radio" name="motivo" value="Preciso de uma órtese"><span class="txt">preciso de uma órtese</span><svg class="risco" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 90 11, 130 6 S 205 3, 237 7"/></svg></label>
+          <label><input type="radio" name="motivo" value="Encaminhamento médico"><span class="txt">meu médico me encaminhou</span><svg class="risco" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 C 50 2, 90 11, 130 6 S 205 3, 237 7"/></svg></label>
         </div>
-        <p class="erro" data-erro="unidade">Escolha uma unidade.</p>
-        <p class="rotulo">Período</p>
-        <div class="opcoes opcoes--3">
-          <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
-          <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
-          <label><input type="radio" name="periodo" value="Noite"><span>Noite</span></label>
-        </div>
-        <p class="aviso" id="aviso-noite" hidden>Atendimento noturno só na Asa Norte. Se preferir, trocamos a unidade para você.</p>
-        <p class="erro" data-erro="periodo">Escolha um período.</p>
-        <label class="campo">
-          <span class="rotulo">Convênio</span>
-          <input type="text" name="convenio" list="dl-convenios" placeholder="Nome do plano ou Particular">
-          <datalist id="dl-convenios"></datalist>
-        </label>
-        <p class="erro" data-erro="convenio">Informe seu convênio ou escreva Particular.</p>
+        <p class="erro" data-erro="motivo">Escolha o final que mais combina com você.</p>
       </fieldset>
 
-      <!-- passo 4 -->
+      <!-- 4 · anelar: impacto no dia a dia -->
       <fieldset class="passo" data-passo="4">
-        <legend>Para quem a equipe deve responder?</legend>
-        <label class="campo">
-          <span class="rotulo">Seu nome</span>
-          <input type="text" name="nome" autocomplete="name" placeholder="Nome e sobrenome">
-        </label>
-        <p class="erro" data-erro="nome">Escreva seu nome.</p>
-        <label class="campo">
-          <span class="rotulo">WhatsApp</span>
+        <legend><span class="passo__olho">Arraste a régua</span>Quanto isso atrapalha o seu dia<span class="vocativo"></span>?</legend>
+        <div class="impacto" data-n="3" style="--n:3">
+          <div class="caneca-treme">
+            <svg class="caneca" viewBox="0 0 120 130" aria-hidden="true">
+              <path class="vapor" d="M46 30 C 40 22, 52 16, 46 6"/>
+              <path class="vapor v2" d="M66 30 C 60 22, 72 16, 66 6"/>
+              <path class="fundo-caneca" d="M20 40 L 26 104 C 27 110 31 114 37 114 L 75 114 C 81 114 85 110 86 104 L 92 40 Z"/>
+              <path class="liquido" d="M24 52 L 88 52 L 86 68 L 26 68 Z"/>
+              <path class="linha" d="M20 40 L 26 104 C 27 110 31 114 37 114 L 75 114 C 81 114 85 110 86 104 L 92 40 Z"/>
+              <path class="linha" d="M91 56 C 112 56 112 88 87 88"/>
+              <circle class="gota" cx="20" cy="44" r="4"/>
+              <circle class="gota g2" cx="17" cy="50" r="3"/>
+            </svg>
+          </div>
+          <div class="impacto__texto">
+            <p class="impacto__num"><strong id="impacto-num">3</strong> de 5</p>
+            <p class="impacto__frase" id="impacto-frase" aria-live="polite"></p>
+          </div>
+          <div class="regua">
+            <input type="range" name="impacto" min="1" max="5" step="1" value="3" aria-label="Quanto isso atrapalha o seu dia, de 1 a 5">
+            <div class="regua__marcas" aria-hidden="true"><span>Pouco</span><span>Muito</span></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 5 · mínimo: unidade no mapa e período -->
+      <fieldset class="passo" data-passo="5">
+        <legend><span class="passo__olho">Toque no mapa</span>Onde e quando fica melhor<span class="vocativo"></span>?</legend>
+        <div class="mapinha">
+          <svg viewBox="100 50 440 360" aria-hidden="true">
+            <path class="lago" d="M372 70 C 420 90 440 140 430 190 C 424 220 446 232 470 236 C 500 240 520 262 506 300 C 494 330 460 350 430 384 C 418 398 396 396 392 380 C 386 352 410 330 420 300 C 430 268 404 258 392 236 C 378 210 396 170 388 140 C 382 116 358 104 352 86 C 348 72 358 64 372 70 Z"/>
+            <path class="via" d="M392 96 C 340 150 322 200 330 236 C 338 276 354 320 396 366"/>
+            <path class="via" d="M262 232 L 420 238"/>
+            <path class="via via--estrada" d="M262 232 C 220 236 180 250 140 262"/>
+          </svg>
+          <label class="pino-f pino-f--esq" style="--x:58.4%;--y:26.9%"><input type="radio" name="unidade" value="norte"><span class="pino-f__ponto"></span><span class="pino-f__nome">Asa Norte</span></label>
+          <label class="pino-f pino-f--esq" style="--x:61.1%;--y:78.1%"><input type="radio" name="unidade" value="sul"><span class="pino-f__ponto"></span><span class="pino-f__nome">Asa Sul</span></label>
+          <label class="pino-f pino-f--dir" style="--x:9.3%;--y:58.9%"><input type="radio" name="unidade" value="tag"><span class="pino-f__ponto"></span><span class="pino-f__nome">Taguatinga</span></label>
+        </div>
+        <p class="erro" data-erro="unidade">Toque numa unidade no mapa.</p>
+        <div class="chips chips--periodo">
+          <label><input type="radio" name="periodo" value="Manhã"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Manhã</span></label>
+          <label><input type="radio" name="periodo" value="Tarde"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="4"/><path d="M2 20h20M12 5v3M4.9 8.9l1.4 1.4M19.1 8.9l-1.4 1.4"/></svg>Tarde</span></label>
+          <label><input type="radio" name="periodo" value="Noite"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Noite</span></label>
+        </div>
+        <p class="aviso" id="aviso-noite" hidden>À noite, só a Asa Norte atende. Toque em Asa Norte no mapa ou escolha outro período.</p>
+        <p class="erro" data-erro="periodo">Escolha um período.</p>
+      </fieldset>
+
+      <!-- 6 · palma: contato -->
+      <fieldset class="passo" data-passo="6">
+        <legend><span class="passo__olho">Último toque</span>Qual WhatsApp a equipe deve chamar<span class="vocativo"></span>?</legend>
+        <label class="campo-grande">
+          <span class="sr">WhatsApp com DDD</span>
           <input type="tel" name="telefone" autocomplete="tel" inputmode="numeric" placeholder="(61) 90000-0000">
         </label>
         <p class="erro" data-erro="telefone">Informe um número com DDD.</p>
-        <p class="form__nota">Ao enviar, abriremos o WhatsApp da unidade escolhida com sua mensagem pronta.</p>
+        <div class="convenio-f">
+          <label class="campo">
+            <span class="rotulo">Convênio</span>
+            <input type="text" name="convenio" list="dl-convenios" placeholder="Nome do seu plano">
+            <datalist id="dl-convenios"></datalist>
+          </label>
+          <button type="button" class="chip-btn" id="particular">Sou particular</button>
+        </div>
+        <p class="erro" data-erro="convenio">Informe seu convênio ou toque em “Sou particular”.</p>
+        <div class="balao balao--movel">
+          <p class="balao__topo">Sua mensagem, escrita a cada toque</p>
+          <p class="balao__txt"></p>
+          <p class="balao__hora">agora <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6.5 L4.5 10 L11 2.5"/><path d="M8 9.5 L9 10 L16 2.5"/></svg></p>
+        </div>
+        <p class="form__nota">Ao enviar, abrimos o WhatsApp da unidade escolhida com essa mensagem pronta.</p>
       </fieldset>
+
+      </div>
 
       <div class="form__nav">
         <button type="button" class="btn btn--texto" id="voltar" hidden>Voltar</button>
@@ -433,11 +519,8 @@
     </form>
 
     <div class="sucesso" id="sucesso" hidden>
-      <svg class="sucesso__check" viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="52" />
-        <path d="M38 62 L 54 77 L 84 45" />
-      </svg>
-      <h2>Mensagem pronta!</h2>
+      <p class="passo__olho">Mensagem pronta</p>
+      <h2>Tudo certo<span class="vocativo"></span>!</h2>
       <p id="sucesso-txt">Abrimos o WhatsApp da unidade escolhida. É só tocar em enviar por lá.</p>
       <div class="sucesso__acoes">
         <a class="btn btn--verde" id="zap-de-novo" href="#" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
@@ -447,6 +530,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=12"></script>
 </body>
 </html>

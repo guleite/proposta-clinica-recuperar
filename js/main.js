@@ -332,14 +332,90 @@
   onScrollTopo(); rolarJornada();
 
   /* =========================================================
-     Formulário em pop-up que qualifica e envia ao WhatsApp
+     Formulário: uma mão, seis toques.
+     Cada passo acende um dedo; o último acende a palma.
+     A mensagem do WhatsApp vai sendo escrita ao vivo.
      ========================================================= */
   const modal = $('#modal');
+  const caixa = $('.modal__caixa', modal);
   const form = $('#form');
   const passos = $$('.passo', form);
   const btnVoltar = $('#voltar'), btnAvancar = $('#avancar'), btnEnviar = $('#enviar');
   const sucesso = $('#sucesso');
-  let passo = 1, ultimoFoco = null, linkZap = '#';
+  const DEDOS = ['Polegar', 'Indicador', 'Médio', 'Anelar', 'Mínimo', 'Palma'];
+  const IMPACTO = [
+    'Só um incômodo de vez em quando.',
+    'Atrapalha algumas tarefas do dia.',
+    'Já evito alguns movimentos.',
+    'Difícil segurar objetos e trabalhar.',
+    'Não consigo usar a mão como antes.'
+  ];
+  let passo = 1, ultimoFoco = null, linkZap = '#', impactoVisto = false, balaoAntes = [], timerAuto;
+
+  // comprimento de cada dedo, para o traço dourado "subir" por ele
+  $$('.maozinha line.luz', modal).forEach(l => {
+    const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(k => +l.getAttribute(k));
+    l.style.setProperty('--len', Math.ceil(Math.hypot(x2 - x1, y2 - y1)));
+  });
+
+  const valor = nome => (form.elements[nome]?.value ?? '').trim();
+  const marcado = nome => form.querySelector(`input[name="${nome}"]:checked`)?.value || '';
+  const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const primeiroNome = () => { const p = valor('nome').split(/\s+/)[0] || ''; return p ? p[0].toUpperCase() + p.slice(1) : ''; };
+
+  function atualizarVocativo() {
+    const n = primeiroNome();
+    $$('.vocativo', modal).forEach(s => { s.textContent = n.length >= 2 ? `, ${n}` : ''; });
+    $('#saudacao').textContent = n.length >= 2 ? `Prazer, ${n}.` : '';
+  }
+
+  function linhasMensagem() {
+    const u = marcado('unidade'), per = marcado('periodo');
+    return [
+      ['Olá! Sou ', valor('nome'), ', vim pelo site da Recuperar.'],
+      ['Onde incomoda: ', marcado('regiao')],
+      ['Motivo: ', marcado('motivo')],
+      ['Impacto no dia a dia: ', impactoVisto ? `${form.elements.impacto.value} de 5` : ''],
+      ['Unidade: ', u ? nomeUnid[u] + (per ? ` · ${per}` : '') : ''],
+      ['Convênio: ', valor('convenio')],
+      ['Meu WhatsApp: ', valor('telefone')]
+    ];
+  }
+  function atualizarBalao() {
+    const linhas = linhasMensagem();
+    const html = linhas.map(([a, b, c = ''], i) => {
+      const novo = b && balaoAntes[i] !== b;
+      return `<span class="balao__linha${novo ? ' pisca' : ''}">${esc(a)}${b ? `<b>${esc(b)}</b>` : '<i class="vazio">····</i>'}${b ? esc(c) : ''}</span>`;
+    }).join('');
+    balaoAntes = linhas.map(l => l[1]);
+    $$('.balao__txt', modal).forEach(el => { el.innerHTML = html; });
+  }
+
+  function sincronizarCorpo() {
+    const r = marcado('regiao');
+    $$('.corpo .zona', modal).forEach(z => z.classList.toggle('ativa', z.dataset.z === r));
+    $$('.corpo__ponto', modal).forEach(b => b.classList.toggle('ativo', b.dataset.r === r));
+  }
+  $$('.corpo__ponto', modal).forEach(b => b.addEventListener('click', () => {
+    const r = form.querySelector(`input[name="regiao"][value="${b.dataset.r}"]`);
+    r.checked = true;
+    r.dispatchEvent(new Event('change', { bubbles: true }));
+  }));
+
+  function atualizarImpacto(tocado = true) {
+    const ent = form.elements.impacto, v = +ent.value;
+    const box = $('.impacto', modal);
+    box.dataset.n = v;
+    box.style.setProperty('--n', v);
+    ent.style.setProperty('--p', ((v - 1) / 4 * 100) + '%');
+    $('#impacto-num').textContent = v;
+    const f = $('#impacto-frase');
+    if (f.textContent !== IMPACTO[v - 1]) {
+      f.textContent = IMPACTO[v - 1];
+      f.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+    }
+    if (tocado) impactoVisto = true;
+  }
 
   function abrirForm(gatilho) {
     ultimoFoco = gatilho || document.activeElement;
@@ -347,9 +423,12 @@
     document.body.style.overflow = 'hidden';
     if (gatilho?.dataset.regiao) { const r = form.querySelector(`input[name="regiao"][value="${gatilho.dataset.regiao}"]`); if (r) r.checked = true; }
     if (gatilho?.dataset.unidade) { const r = form.querySelector(`input[name="unidade"][value="${gatilho.dataset.unidade}"]`); if (r) r.checked = true; }
-    setTimeout(() => (form.hidden ? $('#zap-de-novo') : passos[passo - 1].querySelector('input'))?.focus(), 80);
+    sincronizarCorpo();
+    atualizarBalao();
+    setTimeout(() => { if (form.hidden) $('#zap-de-novo').focus(); else focarPasso(); }, 80);
   }
   function fecharForm() {
+    clearTimeout(timerAuto);
     modal.hidden = true;
     document.body.style.overflow = '';
     ultimoFoco?.focus?.();
@@ -360,8 +439,8 @@
     if (modal.hidden) return;
     if (e.key === 'Escape') fecharForm();
     if (e.key === 'Tab') {
-      const foc = $$('button:not([hidden]), a[href]:not([hidden]), input:not([type="radio"]), input[type="radio"]:checked, input[type="radio"]', modal)
-        .filter(el => el.offsetParent !== null);
+      const foc = $$('button:not([hidden]):not([tabindex="-1"]), a[href]:not([hidden]), input', modal)
+        .filter(el => el.offsetParent !== null && (el.type !== 'radio' || el.checked || !form.querySelector(`input[name="${el.name}"]:checked`)));
       if (!foc.length) return;
       const pri = foc[0], ult = foc[foc.length - 1];
       if (e.shiftKey && document.activeElement === pri) { e.preventDefault(); ult.focus(); }
@@ -369,57 +448,85 @@
     }
   });
 
+  const focarPasso = () => {
+    const p = passos[passo - 1];
+    (p.querySelector('input:not([type="radio"])') || p.querySelector('input[type="radio"]:checked') || p.querySelector('input'))?.focus({ preventScroll: true });
+  };
+
   function mostrarPasso(n, voltando = false) {
+    clearTimeout(timerAuto);
     passo = n;
-    passos.forEach(p => { p.classList.remove('ativo', 'voltando'); });
+    if (n > 4) impactoVisto = true;
+    passos.forEach(p => p.classList.remove('ativo', 'voltando'));
     const atual = passos[n - 1];
     atual.classList.add('ativo');
     if (voltando) atual.classList.add('voltando');
-    $('#passo-txt').textContent = `Passo ${n} de ${passos.length}`;
-    $('#barra').style.width = (n / passos.length * 100) + '%';
+    $$('.maozinha [data-d]', modal).forEach(el => {
+      const d = +el.dataset.d;
+      el.classList.toggle('feito', d < n);
+      el.classList.toggle('atual', d === n);
+    });
+    $('#passo-num').textContent = n;
+    $('#passo-dedo').textContent = DEDOS[n - 1];
     btnVoltar.hidden = n === 1;
     btnAvancar.hidden = n === passos.length;
     btnEnviar.hidden = n !== passos.length;
+    $('#form').scrollTop = 0;
+    if (matchMedia('(max-width:860px)').matches) caixa.scrollTop = 0;
+    atualizarBalao();
   }
 
-  const valor = nome => { const el = form.elements[nome]; return (el?.value ?? '').trim(); };
-  const marcado = nome => form.querySelector(`input[name="${nome}"]:checked`)?.value || '';
   function erro(nome, mostrar) {
     form.querySelector(`[data-erro="${nome}"]`)?.classList.toggle('mostrar', mostrar);
     const campo = form.elements[nome];
-    if (campo && campo.tagName === 'INPUT' && campo.type !== 'radio') campo.classList.toggle('invalido', mostrar);
+    if (campo && campo.tagName === 'INPUT' && campo.type !== 'radio' && campo.type !== 'range') campo.classList.toggle('invalido', mostrar);
     return !mostrar;
   }
   function validar(n) {
     let ok = true;
-    if (n === 1) ok = erro('regiao', !marcado('regiao'));
-    if (n === 2) ok = erro('motivo', !marcado('motivo'));
-    if (n === 3) {
-      const a = erro('unidade', !marcado('unidade'));
-      const b = erro('periodo', !marcado('periodo'));
-      const c = erro('convenio', valor('convenio').length < 2);
-      ok = a && b && c;
-    }
-    if (n === 4) {
-      const a = erro('nome', valor('nome').length < 3);
-      const b = erro('telefone', valor('telefone').replace(/\D/g, '').length < 10);
-      ok = a && b;
-    }
-    if (!ok) { const el = passos[n - 1].querySelector('.erro.mostrar'); el?.previousElementSibling?.querySelector?.('input')?.focus(); }
+    if (n === 1) ok = erro('nome', valor('nome').length < 2);
+    if (n === 2) ok = erro('regiao', !marcado('regiao'));
+    if (n === 3) ok = erro('motivo', !marcado('motivo'));
+    if (n === 5) { const a = erro('unidade', !marcado('unidade')); const b = erro('periodo', !marcado('periodo')); ok = a && b; }
+    if (n === 6) { const a = erro('telefone', valor('telefone').replace(/\D/g, '').length < 10); const b = erro('convenio', valor('convenio').length < 2); ok = a && b; }
+    if (!ok) passos[n - 1].querySelector('input.invalido')?.focus();
     return ok;
   }
+  const avancarSozinho = (de, ms) => {
+    clearTimeout(timerAuto);
+    timerAuto = setTimeout(() => { if (passo === de && !modal.hidden && validar(de)) { mostrarPasso(de + 1); focarPasso(); } }, ms);
+  };
 
-  btnAvancar.addEventListener('click', () => { if (validar(passo)) mostrarPasso(passo + 1); passos[passo - 1].querySelector('input')?.focus({ preventScroll: true }); });
-  btnVoltar.addEventListener('click', () => mostrarPasso(passo - 1, true));
-  // avança sozinho nos passos de escolha única
+  btnAvancar.addEventListener('click', () => { if (validar(passo)) { mostrarPasso(passo + 1); focarPasso(); } });
+  btnVoltar.addEventListener('click', () => { mostrarPasso(passo - 1, true); focarPasso(); });
+
   form.addEventListener('change', e => {
     const n = e.target.name;
-    if (n) erro(n, false);
-    if ((n === 'regiao' && passo === 1) || (n === 'motivo' && passo === 2)) setTimeout(() => { if (validar(passo)) mostrarPasso(passo + 1); }, 260);
-    if (n === 'periodo' || n === 'unidade') $('#aviso-noite').hidden = !(marcado('periodo') === 'Noite' && marcado('unidade') && marcado('unidade') !== 'norte');
+    if (!n) return;
+    erro(n, false);
+    if (n === 'regiao') { sincronizarCorpo(); if (passo === 2) avancarSozinho(2, 900); }
+    if (n === 'motivo' && passo === 3) avancarSozinho(3, 950);
+    if (n === 'periodo' || n === 'unidade') {
+      const conflito = marcado('periodo') === 'Noite' && !!marcado('unidade') && marcado('unidade') !== 'norte';
+      $('#aviso-noite').hidden = !conflito;
+      if (passo === 5 && marcado('unidade') && marcado('periodo') && !conflito) avancarSozinho(5, 900);
+      else clearTimeout(timerAuto);
+    }
+    atualizarBalao();
+  });
+  form.addEventListener('input', e => {
+    const n = e.target.name;
+    if (n === 'nome') atualizarVocativo();
+    if (n === 'impacto') atualizarImpacto();
+    if (e.target.type !== 'radio') { erro(n, false); atualizarBalao(); }
   });
   form.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.tagName === 'INPUT' && passo < passos.length) { e.preventDefault(); btnAvancar.click(); }
+  });
+  $('#particular').addEventListener('click', () => {
+    form.elements.convenio.value = 'Particular';
+    erro('convenio', false);
+    atualizarBalao();
   });
 
   // máscara de telefone
@@ -430,45 +537,46 @@
     if (d.length > 2) f = `(${d.slice(0, 2)}) ${d.slice(2)}`;
     if (d.length > 7) f = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
     tel.value = f;
+    atualizarBalao();
   });
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!validar(4)) return;
+    if (passo !== passos.length || !validar(passos.length)) return;
+    impactoVisto = true;
     const u = marcado('unidade');
-    const msg = [
-      'Olá! Vim pelo site da Recuperar e quero agendar uma avaliação.',
-      '',
-      `*Nome:* ${valor('nome')}`,
-      `*WhatsApp:* ${valor('telefone')}`,
-      `*Região:* ${marcado('regiao')}`,
-      `*Motivo:* ${marcado('motivo')}`,
-      `*Unidade:* ${nomeUnid[u]}`,
-      `*Período:* ${marcado('periodo')}`,
-      `*Convênio:* ${valor('convenio')}`
-    ].join('\n');
+    const msg = linhasMensagem().filter(l => l[1]).map(([a, b, c = '']) => `${a}*${b}*${c}`).join('\n');
     linkZap = `https://wa.me/${UNIDADES[u].zap}?text=${encodeURIComponent(msg)}`;
     window.open(linkZap, '_blank', 'noopener');
     $('#zap-de-novo').href = linkZap;
-    $('#sucesso-txt').textContent = `Abrimos o WhatsApp da unidade ${nomeUnid[u]} com sua mensagem pronta. É só tocar em enviar por lá.`;
+    $('#sucesso-txt').textContent = `Abrimos o WhatsApp da unidade ${nomeUnid[u]} com a sua mensagem pronta. É só tocar em enviar por lá.`;
+    $$('.maozinha [data-d]', modal).forEach(el => { el.classList.add('feito'); el.classList.remove('atual'); });
+    caixa.classList.add('concluido');
     form.hidden = true;
     sucesso.hidden = false;
-    // reinicia a animação do check
-    const chk = $('.sucesso__check');
-    chk.replaceWith(chk.cloneNode(true));
+    caixa.scrollTop = 0;
     $('#zap-de-novo').focus();
   });
 
   $('#refazer').addEventListener('click', () => {
+    clearTimeout(timerAuto);
     form.reset();
     $$('.erro', form).forEach(x => x.classList.remove('mostrar'));
     $$('.invalido', form).forEach(x => x.classList.remove('invalido'));
     $('#aviso-noite').hidden = true;
+    impactoVisto = false;
+    balaoAntes = [];
+    caixa.classList.remove('concluido');
     sucesso.hidden = true;
     form.hidden = false;
+    atualizarVocativo();
+    sincronizarCorpo();
+    atualizarImpacto(false);
     mostrarPasso(1);
-    passos[0].querySelector('input').focus();
+    focarPasso();
   });
 
+  atualizarVocativo();
+  atualizarImpacto(false);
   mostrarPasso(1);
 })();
