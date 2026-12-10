@@ -212,14 +212,14 @@
 
   /* ---------------- mapa do membro superior ---------------- */
   const secMapa = $('#mapa');
-  const ossos = $$('#braco .osso path');
+  const ossos = $$('#braco .traco');
   ossos.forEach(p => { const l = Math.ceil(p.getTotalLength()); p.style.setProperty('--len', l); });
   const painel = $('.mapa__painel');
   const ctaRegiao = $('#regiao-cta');
   function escolherRegiao(chave, animar = true) {
     const r = REGIOES[chave];
     $$('.ponto, .chip-regiao').forEach(b => { const on = b.dataset.regiao === chave; b.classList.toggle('ativo', on); b.setAttribute('aria-pressed', on); });
-    ossos.forEach((p, i) => p.classList.toggle('destaque', r.ossos.includes(i)));
+    $$('#braco [data-z]').forEach(z => z.classList.toggle('ativa', z.dataset.z === chave));
     $('#regiao-titulo').textContent = r.titulo;
     $('#regiao-texto').textContent = r.texto;
     $('#regiao-lista').innerHTML = r.quadros.map(q => `<li>${q}</li>`).join('');
@@ -227,7 +227,7 @@
     ctaRegiao.dataset.regiao = r.titulo;
     if (animar) { painel.classList.remove('troca'); void painel.offsetWidth; painel.classList.add('troca'); }
   }
-  $$('.ponto, .chip-regiao').forEach(b => b.addEventListener('click', () => escolherRegiao(b.dataset.regiao)));
+  $$('.ponto, .chip-regiao, .rotulo-regiao').forEach(b => b.addEventListener('click', () => escolherRegiao(b.dataset.regiao)));
   escolherRegiao('punho', false);
 
   /* ---------------- comparador de órtese ---------------- */

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 
@@ -104,32 +104,58 @@
   <div class="mapa__corpo">
     <div class="mapa__desenho">
       <div class="mapa__tela">
-      <svg viewBox="0 0 620 420" id="braco" aria-hidden="true">
-        <g class="osso" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 52 Q 40 38 70 48" />
-          <path d="M70 48 L 170 140" />
-          <path d="M170 140 L 286 206" />
-          <path d="M176 154 L 284 222" />
-          <path d="M286 206 Q 306 210 318 222 Q 312 240 284 222" />
-          <path d="M310 204 L 350 160 L 378 130 L 398 110" />
-          <path d="M318 214 L 410 190 L 460 180 L 498 174" />
-          <path d="M320 226 L 420 226 L 476 226 L 518 227" />
-          <path d="M318 238 L 412 258 L 462 268 L 498 275" />
-          <path d="M310 248 L 392 290 L 430 308 L 458 320" />
+      <svg viewBox="0 0 600 460" id="braco" aria-hidden="true">
+        <defs>
+          <radialGradient id="brilho">
+            <stop offset="0" stop-color="#C1A25A" stop-opacity=".85"/>
+            <stop offset=".6" stop-color="#C1A25A" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#C1A25A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="esmaecer" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".14" stop-color="#fff" stop-opacity="1"/>
+          </linearGradient>
+          <mask id="mascara-ombro" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="460">
+            <rect x="0" y="0" width="600" height="460" fill="url(#esmaecer)"/>
+          </mask>
+        </defs>
+        <g mask="url(#mascara-ombro)">
+          <!-- contorno do braço: ombro, braço, cotovelo, antebraço e mão aberta -->
+          <path class="traco contorno" d="M 0 318 C 40 306, 110 298, 170 300 C 250 304, 320 312, 366 318 C 370 296, 371 270, 372 248 L 374 222 C 362 214, 340 204, 322 190 L 300 166 C 291 156, 297 144, 309 147 C 323 151, 339 163, 352 168 C 351 140, 349 104, 347 72 C 346 56, 367 54, 368 69 C 370 98, 372 124, 374 136 C 375 106, 378 66, 380 42 C 381 26, 402 26, 402 42 C 403 72, 404 106, 404 134 C 407 110, 412 80, 416 60 C 419 45, 439 48, 436 63 C 433 90, 430 116, 428 140 C 432 122, 439 104, 445 90 C 451 77, 469 83, 464 97 C 458 120, 452 146, 448 168 C 446 190, 440 206, 432 222 C 436 260, 443 330, 446 370 C 448 394, 438 408, 420 409 C 330 410, 200 410, 120 408 C 70 407, 30 404, 0 400"/>
+          <!-- linhas internas: pregas, músculos e articulações -->
+          <path class="traco detalhe" d="M 150 304 C 180 326, 215 340, 262 346"/>
+          <path class="traco detalhe" d="M 382 330 C 394 338, 408 340, 422 334"/>
+          <path class="traco detalhe" d="M 380 214 C 396 219, 412 219, 428 213"/>
+          <path class="traco detalhe" d="M 382 204 C 396 208, 410 208, 424 204"/>
+          <path class="traco detalhe" d="M 356 176 C 368 188, 376 200, 380 212"/>
+          <path class="traco detalhe" d="M 372 152 C 392 158, 420 156, 446 147"/>
+          <path class="traco detalhe" d="M 351 112 L 370 110"/>
+          <path class="traco detalhe" d="M 349 90 L 369 88"/>
+          <path class="traco detalhe" d="M 377 96 L 403 96"/>
+          <path class="traco detalhe" d="M 379 68 L 402 68"/>
+          <path class="traco detalhe" d="M 411 104 L 432 106"/>
+          <path class="traco detalhe" d="M 415 80 L 435 82"/>
+          <path class="traco detalhe" d="M 443 124 L 459 127"/>
+          <path class="traco detalhe" d="M 312 176 L 330 168"/>
         </g>
-        <g class="falange">
-          <circle cx="350" cy="160" r="4.5"/><circle cx="378" cy="130" r="4.5"/>
-          <circle cx="410" cy="190" r="4.5"/><circle cx="460" cy="180" r="4.5"/>
-          <circle cx="420" cy="226" r="4.5"/><circle cx="476" cy="226" r="4.5"/>
-          <circle cx="412" cy="258" r="4.5"/><circle cx="462" cy="268" r="4.5"/>
-          <circle cx="392" cy="290" r="4.5"/><circle cx="430" cy="308" r="4.5"/>
-        </g>
+        <!-- áreas que acendem ao escolher uma região -->
+        <ellipse class="zona" data-z="ombro" cx="70" cy="356" rx="80" ry="62"/>
+        <ellipse class="zona" data-z="cotovelo" cx="414" cy="372" rx="62" ry="50"/>
+        <ellipse class="zona" data-z="punho" cx="403" cy="216" rx="52" ry="24"/>
+        <ellipse class="zona" data-z="mao" cx="398" cy="176" rx="62" ry="44"/>
+        <ellipse class="zona" data-z="dedos" cx="404" cy="84" rx="80" ry="66"/>
+        <!-- rótulos com linhas de chamada -->
+        <g class="rotulo-regiao" data-z="ombro" data-regiao="ombro"><line x1="70" y1="338" x2="70" y2="276"/><circle cx="70" cy="276" r="2.5"/><text x="70" y="264" text-anchor="middle">Ombro</text></g>
+        <g class="rotulo-regiao" data-z="cotovelo" data-regiao="cotovelo"><line x1="438" y1="372" x2="500" y2="372"/><circle cx="500" cy="372" r="2.5"/><text x="510" y="378">Cotovelo</text></g>
+        <g class="rotulo-regiao" data-z="punho" data-regiao="punho"><line x1="420" y1="224" x2="500" y2="240"/><circle cx="500" cy="240" r="2.5"/><text x="510" y="246">Punho</text></g>
+        <g class="rotulo-regiao" data-z="mao" data-regiao="mao"><line x1="417" y1="176" x2="500" y2="154"/><circle cx="500" cy="154" r="2.5"/><text x="510" y="160">Mão</text></g>
+        <g class="rotulo-regiao" data-z="dedos" data-regiao="dedos"><line x1="438" y1="94" x2="500" y2="64"/><circle cx="500" cy="64" r="2.5"/><text x="510" y="70">Dedos</text></g>
       </svg>
-      <button class="ponto" data-regiao="ombro" style="--x:11.3%;--y:11.4%" aria-label="Ombro"><span>Ombro</span></button>
-      <button class="ponto" data-regiao="cotovelo" style="--x:27.4%;--y:33.3%" aria-label="Cotovelo"><span>Cotovelo</span></button>
-      <button class="ponto" data-regiao="punho" style="--x:48.4%;--y:51.2%" aria-label="Punho"><span>Punho</span></button>
-      <button class="ponto" data-regiao="mao" style="--x:59.7%;--y:54.8%" aria-label="Mão"><span>Mão</span></button>
-      <button class="ponto" data-regiao="dedos" style="--x:76.8%;--y:53.8%" aria-label="Dedos"><span>Dedos</span></button>
+      <button class="ponto" data-regiao="ombro" style="--x:11.67%;--y:77.39%" aria-label="Ombro"><span>Ombro</span></button>
+      <button class="ponto" data-regiao="cotovelo" style="--x:70%;--y:80.87%" aria-label="Cotovelo"><span>Cotovelo</span></button>
+      <button class="ponto" data-regiao="punho" style="--x:67.17%;--y:48.7%" aria-label="Punho"><span>Punho</span></button>
+      <button class="ponto" data-regiao="mao" style="--x:66.33%;--y:38.26%" aria-label="Mão"><span>Mão</span></button>
+      <button class="ponto" data-regiao="dedos" style="--x:70.33%;--y:21.74%" aria-label="Dedos"><span>Dedos</span></button>
       </div>
     </div>
     <div class="mapa__chips" role="group" aria-label="Escolher região">
@@ -421,6 +447,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>

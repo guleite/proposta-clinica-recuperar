@@ -149,13 +149,25 @@ button{font:inherit;cursor:pointer}
 .mapa__cab h2{max-width:14ch}
 .mapa__cab p{max-width:26rem;color:var(--cinza);font-size:var(--fs-lead)}
 .mapa__corpo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}
-.mapa__desenho{position:relative;aspect-ratio:620/420;width:100%}
-#braco{width:100%;height:100%;overflow:visible}
-#braco .osso path{stroke:var(--musgo);stroke-width:8;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s var(--ease)}
-#braco .falange circle{stroke:var(--musgo);stroke-width:3;fill:var(--salvia);opacity:0;transition:opacity .6s 1.2s}
-.mapa.visivel #braco .osso path{stroke-dashoffset:0}
-.mapa.visivel #braco .falange circle{opacity:1}
-#braco .osso path.destaque{stroke:var(--ouro)}
+.mapa__desenho{width:100%}
+.mapa__tela{position:relative;width:100%;aspect-ratio:600/460}
+#braco{display:block;width:100%;height:100%;overflow:visible}
+#braco .traco{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);stroke-linecap:round;stroke-linejoin:round}
+#braco .contorno{fill:#EDF2ED;fill-opacity:0;stroke:var(--musgo);stroke-width:3.2;transition:stroke-dashoffset 2.4s var(--ease), fill-opacity 1s ease 1.8s}
+#braco .detalhe{fill:none;stroke:var(--musgo);stroke-opacity:.42;stroke-width:1.8;transition:stroke-dashoffset 1.2s var(--ease) 1.6s}
+.mapa.visivel #braco .traco{stroke-dashoffset:0}
+.mapa.visivel #braco .contorno{fill-opacity:1}
+#braco .zona{fill:url(#brilho);opacity:0;transition:opacity .6s var(--ease)}
+#braco .zona.ativa{opacity:1}
+#braco .rotulo-regiao{cursor:pointer;opacity:0;transition:opacity .7s ease 2s}
+.mapa.visivel #braco .rotulo-regiao{opacity:1}
+#braco .rotulo-regiao line{stroke:var(--musgo);stroke-opacity:.35;stroke-width:1.2;stroke-dasharray:3 4;transition:stroke .3s, stroke-opacity .3s}
+#braco .rotulo-regiao circle{fill:var(--musgo);opacity:.5}
+#braco .rotulo-regiao text{font-family:var(--sans);font-size:17px;font-weight:500;fill:var(--cinza);transition:fill .3s}
+#braco .rotulo-regiao:hover text{fill:var(--tinta)}
+#braco .rotulo-regiao.ativa line{stroke:var(--ouro);stroke-opacity:1;stroke-dasharray:none;stroke-width:1.6}
+#braco .rotulo-regiao.ativa circle{fill:var(--ouro);opacity:1}
+#braco .rotulo-regiao.ativa text{fill:var(--tinta);font-weight:600}
 .ponto{
   position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
   width:34px;height:34px;border-radius:50%;border:0;padding:0;
@@ -172,8 +184,7 @@ button{font:inherit;cursor:pointer}
 @keyframes surgirPonto{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .ponto::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--musgo);transition:background .3s}
 .ponto::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid var(--ouro);opacity:0;transform:scale(.6)}
-.ponto span{position:absolute;bottom:calc(100% + 10px);background:var(--salvia);padding:0 .35rem;border-radius:4px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.95rem;font-weight:500;color:var(--tinta);pointer-events:none}
-.ponto[data-regiao="mao"] span{bottom:auto;top:calc(100% + 10px)}
+.ponto span{display:none}
 .ponto:hover{transform:translate(-50%,-50%) scale(1.12)}
 .ponto.ativo{background:var(--ouro);box-shadow:0 0 0 2px var(--ouro)}
 .ponto.ativo::before{background:var(--floresta)}
@@ -564,141 +575,24 @@ button{font:inherit;cursor:pointer}
 }
 
 /* =========================================================
-   LAYOUT ENCAIXOTADO
-   Todo o site vive dentro de um contêiner central; cada seção
-   é uma caixa emoldurada, separada das outras por um respiro.
+   RESPIRO LATERAL
+   O conteúdo das seções fica afastado das bordas da tela,
+   numa coluna central. O hero e o topo continuam como antes.
    ========================================================= */
-:root{
-  --fundo:#E3E9E2;
-  --calha:clamp(10px, 1.6vw, 22px);
-  --caixa:min(1360px, calc(100% - var(--calha) * 2));
-  --raio-caixa:18px;
-  --raio-bloco:12px;
-  --margem:clamp(1.25rem, 4vw, 4rem);
-  --borda:1px solid rgba(19,33,27,.09);
+main>section:not(.hero),.rodape{
+  --margem:max(clamp(1.5rem, 8vw, 8rem), calc((100% - 1200px) / 2));
 }
-body{background:var(--fundo)}
-main>section,.rodape{
-  width:var(--caixa);margin:var(--calha) auto 0;border-radius:var(--raio-caixa);
-  overflow:clip;border:var(--borda);
-}
-.rodape{margin-bottom:var(--calha)}
-main>section:first-child{margin-top:var(--calha)}
+.gestos__pin{margin-inline:var(--margem)}
+.gestos__trilho{padding-left:0;padding-right:0}
+.busca{padding-inline:0}
+.convenios h2,.convenios__sub,.convenios__todos{padding-inline:var(--margem)}
+.faixa{margin-inline:var(--margem)}
 
-/* topo vira uma barra encaixada no mesmo contêiner */
-.topo{
-  left:max(var(--calha), calc(50% - 680px));right:auto;top:var(--calha);
-  width:var(--caixa);border-radius:var(--raio-caixa);
-  padding:1.1rem var(--margem);
-}
-.topo.solido{
-  top:calc(var(--calha) * .6);padding-block:.55rem;
-  background:rgba(248,249,246,.95);border:var(--borda);box-shadow:0 10px 30px rgba(15,42,33,.12);
-}
-
-/* hero: caixa escura do tamanho da tela */
-.hero{min-height:calc(100svh - var(--calha) * 2);padding-top:7.5rem;border-color:rgba(193,162,90,.25)}
-.hero__mao{margin-right:0}
-.hero__dica{right:0}
-.hero__fatos{border-top:0;padding-top:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--calha)}
-.hero__fatos li{
-  border:1px solid rgba(193,162,90,.28);border-radius:var(--raio-bloco);
-  padding:1.1rem 1.4rem;background:rgba(242,244,239,.03);
-}
-
-/* gestos: o trilho rola dentro da caixa */
-.gestos{background:#F8F9F6}
-.gestos__pin{top:calc(var(--calha) + 84px);height:calc(100vh - var(--calha) * 2 - 96px)}
-.gesto img{height:min(52vh,520px);border-radius:var(--raio-bloco)}
-.gesto--alto img{height:min(60vh,600px)}
-.gesto{background:var(--papel);border:var(--borda);border-radius:var(--raio-bloco);padding:.7rem .7rem 1.1rem}
-.gesto figcaption{padding:0 .5rem}
-
-/* mapa: desenho e painel como dois blocos */
-.mapa{padding:clamp(3rem,6vw,5.5rem) var(--margem)}
-.mapa__corpo{align-items:stretch;gap:var(--calha)}
-.mapa__desenho{background:#E9EFE9;border:var(--borda);border-radius:var(--raio-bloco);padding:clamp(1rem,3vw,2.5rem);aspect-ratio:auto}
-#braco{display:block;width:100%;height:auto;aspect-ratio:620/420}
-.mapa__desenho{display:flex;align-items:center}
-.mapa__tela{position:relative;width:100%}
-#braco .falange circle{fill:#E9EFE9}
-.mapa__painel{border-left:0;border:var(--borda);border-radius:var(--raio-bloco);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.mapa__painel .lista-quadros{align-self:stretch}
-
-/* órteses: fotos e texto como blocos */
-.orteses{padding:clamp(3rem,6vw,5.5rem) var(--margem);gap:var(--calha);align-items:stretch;border-color:rgba(193,162,90,.25)}
-.orteses__fotos{border-radius:var(--raio-bloco);overflow:hidden;aspect-ratio:auto;min-height:520px;display:grid;grid-template-columns:1.3fr 1fr;gap:var(--calha)}
-.orteses__fotos img{position:static;width:100%;height:100%;border:0;border-radius:var(--raio-bloco)}
-.orteses__texto{border:1px solid rgba(193,162,90,.25);border-radius:var(--raio-bloco);padding:clamp(1.6rem,3.5vw,3rem);background:rgba(242,244,239,.03)}
-
-/* jornada: cada etapa num bloco */
-.jornada{background:#F8F9F6;padding:clamp(3rem,6vw,5.5rem) var(--margem)}
-.jornada h2{top:calc(var(--calha) + 100px)}
-.jornada__lista{display:grid;gap:var(--calha)}
-.jornada__lista::before,.jornada__lista::after{display:none}
-.jornada__lista li{background:var(--papel);border:var(--borda);border-radius:var(--raio-bloco);padding:1.4rem 1.6rem;align-items:center;transition:border-color .5s, background .5s}
-.jornada__lista li.feito{border-color:rgba(30,154,85,.35);background:#fff}
-.jornada__lista h3{margin-top:0}
-
-/* clínica: mosaico de blocos */
-.clinica{background:#F8F9F6;padding:var(--calha);gap:var(--calha);align-items:stretch}
-.clinica__foto-grande{grid-column:1/9;grid-row:1}
-.clinica__foto-alta{grid-column:9/13;grid-row:1/3;margin-top:0!important;aspect-ratio:auto}
-.clinica__texto{grid-column:1/9;grid-row:2;padding:clamp(1.8rem,4vw,3.5rem);background:var(--papel);border:var(--borda);border-radius:var(--raio-bloco)}
-
-/* equipe */
-.equipe{padding:clamp(3rem,6vw,5.5rem) var(--margem)}
-.equipe__lista{gap:var(--calha)}
-.membro{border-radius:var(--raio-bloco);box-shadow:none;border:1px solid rgba(242,244,239,.14);background:rgba(242,244,239,.03)}
-.membro:hover{background:rgba(242,244,239,.07)}
-
-/* unidades: mapa e informações em blocos */
-.unidades{background:#F8F9F6;padding:var(--calha);gap:var(--calha);align-items:stretch}
-.unidades__mapa{background:#E9EFE9;border:var(--borda);border-radius:var(--raio-bloco)}
-.unidades__info{padding:clamp(1.8rem,4vw,3.5rem);background:var(--papel);border:var(--borda);border-radius:var(--raio-bloco);display:flex;flex-direction:column;justify-content:center}
-
-/* convênios */
-.convenios{padding:clamp(3rem,6vw,5.5rem) 0}
-.busca{background:var(--papel);border:var(--borda);border-radius:var(--raio-bloco);padding:1.4rem;max-width:44rem}
-.busca__resultado{min-height:1.6rem;margin-top:.8rem}
-.convenios__todos ul{background:var(--papel);border:var(--borda);border-radius:var(--raio-bloco);padding:1.4rem 2rem}
-
-/* final e rodapé */
-.final{padding:clamp(4rem,8vw,7rem) var(--margem);border-color:rgba(193,162,90,.25)}
-.rodape{padding:3rem var(--margem) 2rem}
-
-/* ---------- celular ---------- */
 @media (max-width:860px){
-  :root{--calha:8px;--raio-caixa:14px;--raio-bloco:10px}
-  .topo{padding:.7rem 1rem}
-  .topo.solido{backdrop-filter:none;-webkit-backdrop-filter:none;background:#F8F9F6}
-  .topo.aberto{border-radius:var(--raio-caixa)}
-  .hero{padding:6rem 1.1rem 1.6rem}
-  .hero__fatos{grid-template-columns:1fr;width:100%}
-  .gestos{padding:3.5rem 0}
-  .gestos__pin{height:auto}
-  .gestos__trilho{padding:0 .8rem}
-  .gesto,.gesto--alto{padding:.5rem .5rem 1rem}
-  .mapa{padding:3.5rem .8rem}
-  .mapa__painel{align-items:center}
-  .orteses{padding:3.5rem .8rem}
-  .orteses__fotos{min-height:0;aspect-ratio:4/3;max-width:none;grid-template-columns:1.3fr 1fr}
-  .orteses__texto{padding:1.6rem 1.1rem}
-  .jornada{padding:3.5rem .8rem}
-  .jornada__lista li{padding:1.4rem 1rem}
-  .jornada__lista li>div{background:none;padding:0}
-  .clinica,.unidades{padding:var(--calha);grid-template-columns:1fr}
-  .clinica__foto-grande,.clinica__foto-alta,.clinica__texto{grid-column:1;grid-row:auto}
-  .clinica__foto-grande{aspect-ratio:3/2}
-  .clinica__foto-alta{aspect-ratio:4/5}
-  .clinica__texto{padding:2rem 1.1rem}
-  .unidades__info{padding:2rem 1.1rem}
-  .equipe{padding:3.5rem .8rem}
-  .convenios{padding:3.5rem 0}
-  .convenios h2,.convenios__sub{padding-inline:1rem}
-  .busca{margin-inline:.8rem;padding:1rem}
-  .convenios__todos{padding-inline:.8rem}
-  .convenios__todos ul{padding:1rem}
-  .final{padding:4rem 1.1rem}
-  .rodape{padding:3rem 1.1rem 6.5rem}
+  .gestos__pin{margin-inline:0}
+  .gestos__trilho{padding:0 1.25rem}
+  .busca{padding-inline:1.25rem}
+  .convenios h2,.convenios__sub,.convenios__todos{padding-inline:1.25rem}
+  .faixa{margin-inline:0}
+  #braco .rotulo-regiao{display:none}
 }
