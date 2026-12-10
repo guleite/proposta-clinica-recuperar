@@ -195,13 +195,16 @@
   let distGestos = 0;
   function configurarGestos() {
     if (celular()) { secGestos.style.removeProperty('--altura-gestos'); trilho.style.transform = ''; distGestos = 0; return; }
-    distGestos = Math.max(0, trilho.scrollWidth - innerWidth);
-    secGestos.style.setProperty('--altura-gestos', (distGestos + innerHeight) + 'px');
+    const pin = trilho.parentElement;
+    distGestos = Math.max(0, trilho.scrollWidth - pin.clientWidth);
+    secGestos.style.setProperty('--altura-gestos', (distGestos + pin.offsetHeight) + 'px');
   }
   function rolarGestos() {
     if (!distGestos) return;
+    const pin = trilho.parentElement;
+    const topo = parseFloat(getComputedStyle(pin).top) || 0;
     const r = secGestos.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+    const p = clamp((topo - r.top) / (r.height - pin.offsetHeight), 0, 1);
     trilho.style.transform = `translate3d(${-p * distGestos}px,0,0)`;
   }
   addEventListener('load', configurarGestos);
