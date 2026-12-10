@@ -576,9 +576,14 @@ button{font:inherit;cursor:pointer}
 
 /* =========================================================
    RESPIRO LATERAL
-   Todas as seções seguem as mesmas margens do hero e do topo:
-   nada passa da linha do texto do hero nem do botão do menu.
+   Menu, hero e todas as seções seguem a mesma coluna central,
+   afastada das bordas da tela.
    ========================================================= */
+.topo,main>section,.rodape{
+  --margem:max(clamp(1.5rem, 8vw, 8rem), calc((100% - 1200px) / 2));
+}
+.hero__mao{margin-right:0}
+.hero__dica{right:0}
 .gestos__pin{margin-inline:var(--margem)}
 .gestos__trilho{padding-left:0;padding-right:0}
 .busca{padding-inline:0}
